@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Licitalytics — Gana más licitaciones públicas con IA</title>
+  <meta name="description" content="Licitalytics automatiza la monitorización y análisis de licitaciones públicas. Detecta oportunidades, resume pliegos y te avisa antes que tu competencia." />
+  <meta property="og:title" content="Licitalytics — Gana más licitaciones con menos esfuerzo" />
+  <meta property="og:description" content="SaaS de inteligencia para licitaciones públicas. Detecta, analiza y actúa antes que tu competencia." />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --primary: #246062;
+      --primary-dark: #1a4345;
+      --primary-light: #2d7a7d;
+      --accent: #f0a500;
+      --bg: #f8fafb;
+      --white: #ffffff;
+      --gray-50: #f9fafb;
+      --gray-100: #f3f4f6;
+      --gray-200: #e5e7eb;
+      --gray-400: #9ca3af;
+      --gray-600: #4b5563;
+      --gray-800: #1f2937;
+      --gray-900: #111827;
+      --text: #1f2937;
+      --text-light: #6b7280;
+      --radius: 12px;
+      --radius-lg: 20px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--text);
+      background: var(--white);
+      line-height: 1.6;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--gray-200);
+      padding: 0 24px;
+    }
+    .nav-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--primary-dark);
+    }
+    .nav-logo-icon {
+      width: 36px;
+      height: 36px;
+      background: var(--primary);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .nav-logo-icon svg { color: white; }
+    .nav-logo-text {
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.3px;
+      color: var(--primary-dark);
+    }
+    .nav-cta {
+      background: var(--primary);
+      color: white;
+      padding: 10px 22px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      transition: background 0.2s;
+    }
+    .nav-cta:hover { background: var(--primary-dark); }
+
+    /* HERO */
+    .hero {
+      padding: 120px 24px 80px;
+      background: linear-gradient(160deg, #eaf4f4 0%, #f8fafb 50%, white 100%);
+    }
+    .hero-inner {
+      max-width: 760px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(36,96,98,0.1);
+      color: var(--primary);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 100px;
+      margin-bottom: 28px;
+      border: 1px solid rgba(36,96,98,0.2);
+    }
+    .hero-badge-dot {
+      width: 6px; height: 6px;
+      background: var(--primary);
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.4; }
+    }
+    .hero h1 {
+      font-size: clamp(36px, 6vw, 64px);
+      font-weight: 900;
+      line-height: 1.1;
+      letter-spacing: -1.5px;
+      color: var(--gray-900);
+      margin-bottom: 24px;
+    }
+    .hero h1 .highlight {
+      color: var(--primary);
+    }
+    .hero p {
+      font-size: clamp(17px, 2.5vw, 20px);
+      color: var(--text-light);
+      max-width: 580px;
+      margin: 0 auto 40px;
+      line-height: 1.7;
+    }
+
+    /* FORM */
+    .hero-form {
+      background: white;
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.07), 0 1px 3px rgba(0,0,0,0.05);
+      max-width: 500px;
+      margin: 0 auto;
+    }
+    .hero-form-title {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--gray-900);
+      margin-bottom: 6px;
+    }
+    .hero-form-subtitle {
+      font-size: 13px;
+      color: var(--text-light);
+      margin-bottom: 20px;
+    }
+    .form-row {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .form-input {
+      flex: 1;
+      padding: 12px 16px;
+      border: 1px solid var(--gray-200);
+      border-radius: 8px;
+      font-size: 15px;
+      font-family: inherit;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .form-input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(36,96,98,0.12);
+    }
+    .form-input::placeholder { color: var(--gray-400); }
+    .form-submit {
+      background: var(--primary);
+      color: white;
+      padding: 12px 24px;
+      border: none;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+      white-space: nowrap;
+    }
+    .form-submit:hover { background: var(--primary-dark); transform: translateY(-1px); }
+    .form-submit:active { transform: translateY(0); }
+    .form-note {
+      font-size: 12px;
+      color: var(--text-light);
+      text-align: center;
+      margin-top: 10px;
+    }
+    .form-note a { color: var(--primary); }
+    .form-success {
+      display: none;
+      text-align: center;
+      padding: 20px;
+    }
+    .form-success-icon {
+      width: 48px; height: 48px;
+      background: rgba(36,96,98,0.1);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 12px;
+    }
+    .form-success h3 {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin-bottom: 8px;
+    }
+    .form-success p {
+      font-size: 14px;
+      color: var(--text-light);
+      margin: 0;
+    }
+
+    /* LOGOS / SOCIAL PROOF */
+    .social-proof {
+      padding: 48px 24px;
+      text-align: center;
+      border-top: 1px solid var(--gray-100);
+    }
+    .social-proof-text {
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--gray-400);
+      font-weight: 600;
+      margin-bottom: 24px;
+    }
+    .stats-row {
+      display: flex;
+      justify-content: center;
+      gap: 48px;
+      flex-wrap: wrap;
+    }
+    .stat-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .stat-num {
+      font-size: 32px;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1;
+    }
+    .stat-label {
+      font-size: 13px;
+      color: var(--text-light);
+      margin-top: 6px;
+    }
+
+    /* FEATURES */
+    .section {
+      padding: 80px 24px;
+    }
+    .section-inner { max-width: 1120px; margin: 0 auto; }
+    .section-label {
+      font-size: 13px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--primary);
+      margin-bottom: 12px;
+    }
+    .section-title {
+      font-size: clamp(28px, 4vw, 44px);
+      font-weight: 800;
+      letter-spacing: -0.8px;
+      color: var(--gray-900);
+      margin-bottom: 16px;
+      line-height: 1.2;
+    }
+    .section-desc {
+      font-size: 18px;
+      color: var(--text-light);
+      max-width: 560px;
+      line-height: 1.7;
+    }
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+      margin-top: 56px;
+    }
+    .feature-card {
+      background: white;
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      transition: box-shadow 0.2s, transform 0.2s;
+    }
+    .feature-card:hover {
+      box-shadow: 0 8px 32px rgba(36,96,98,0.12);
+      transform: translateY(-2px);
+    }
+    .feature-icon {
+      width: 52px; height: 52px;
+      background: rgba(36,96,98,0.1);
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+      color: var(--primary);
+    }
+    .feature-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--gray-900);
+      margin-bottom: 10px;
+    }
+    .feature-desc {
+      font-size: 15px;
+      color: var(--text-light);
+      line-height: 1.7;
+    }
+
+    /* HOW IT WORKS */
+    .how-section {
+      background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
+      padding: 80px 24px;
+      color: white;
+    }
+    .how-inner { max-width: 1000px; margin: 0 auto; }
+    .how-section .section-label { color: rgba(255,255,255,0.6); }
+    .how-section .section-title { color: white; }
+    .how-section .section-desc { color: rgba(255,255,255,0.75); }
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 32px;
+      margin-top: 56px;
+    }
+    .step-card {
+      position: relative;
+    }
+    .step-number {
+      font-size: 72px;
+      font-weight: 900;
+      color: rgba(255,255,255,0.1);
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+    .step-title {
+      font-size: 20px;
+      font-weight: 700;
+      color: white;
+      margin-bottom: 10px;
+    }
+    .step-desc {
+      font-size: 15px;
+      color: rgba(255,255,255,0.75);
+      line-height: 1.7;
+    }
+
+    /* PROBLEM */
+    .problem-section {
+      background: var(--gray-50);
+      padding: 80px 24px;
+    }
+    .problem-inner { max-width: 860px; margin: 0 auto; text-align: center; }
+    .problem-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+      margin-top: 40px;
+    }
+    .problem-item {
+      background: white;
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius);
+      padding: 24px;
+      text-align: left;
+    }
+    .problem-item-icon { font-size: 24px; margin-bottom: 10px; }
+    .problem-item-text {
+      font-size: 15px;
+      color: var(--text-light);
+      line-height: 1.6;
+    }
+
+    /* CTA SECTION */
+    .cta-section {
+      padding: 80px 24px;
+      background: var(--gray-50);
+    }
+    .cta-inner {
+      max-width: 600px;
+      margin: 0 auto;
+      text-align: center;
+      background: white;
+      border: 1px solid var(--gray-200);
+      border-radius: 24px;
+      padding: 56px 40px;
+      box-shadow: 0 8px 48px rgba(0,0,0,0.06);
+    }
+    .cta-inner .section-title { margin-bottom: 16px; }
+    .cta-inner .section-desc {
+      margin: 0 auto 32px;
+      font-size: 17px;
+    }
+
+    /* FOOTER */
+    footer {
+      background: var(--gray-900);
+      color: var(--gray-400);
+      padding: 40px 24px;
+      text-align: center;
+    }
+    .footer-inner { max-width: 1120px; margin: 0 auto; }
+    .footer-logo {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 16px;
+      color: white;
+      font-weight: 700;
+      font-size: 16px;
+    }
+    .footer-logo-dot {
+      width: 8px; height: 8px;
+      background: var(--primary-light);
+      border-radius: 50%;
+    }
+    .footer-text { font-size: 14px; line-height: 1.6; }
+    .footer-text a { color: var(--gray-400); text-decoration: none; }
+    .footer-text a:hover { color: white; }
+
+    /* MOBILE */
+    @media (max-width: 600px) {
+      .form-row { flex-direction: column; }
+      .form-submit { width: 100%; }
+      .stats-row { gap: 28px; }
+      .hero-form { padding: 20px; }
+      .cta-inner { padding: 36px 24px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-inner">
+      <a href="#" class="nav-logo">
+        <div class="nav-logo-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+          </svg>
+        </div>
+        <span class="nav-logo-text">Licitalytics</span>
+      </a>
+      <a href="#waitlist" class="nav-cta">Unirme a la lista</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="hero-badge">
+        <span class="hero-badge-dot"></span>
+        Lista de espera abierta · Acceso anticipado
+      </div>
+      <h1>
+        Gana más licitaciones.<br />
+        <span class="highlight">Con menos esfuerzo.</span>
+      </h1>
+      <p>
+        Licitalytics monitoriza las licitaciones públicas de España por ti, resume los pliegos con IA y te avisa solo de las oportunidades que realmente te interesan.
+      </p>
+
+      <div class="hero-form" id="waitlist">
+        <div class="form-visible">
+          <div class="hero-form-title">Consigue acceso anticipado</div>
+          <div class="hero-form-subtitle">Sé de los primeros en probar Licitalytics. Sin spam. Cancela cuando quieras.</div>
+          <form id="waitlist-form" action="https://formsubmit.co/info@laketab.com" method="POST">
+            <input type="hidden" name="_subject" value="Nueva inscripción en lista de espera — Licitalytics" />
+            <input type="hidden" name="_captcha" value="false" />
+            <input type="hidden" name="_template" value="table" />
+            <input type="hidden" name="source" value="licitalytics-landing" />
+            <div class="form-row">
+              <input
+                type="email"
+                name="email"
+                class="form-input"
+                placeholder="tu@empresa.com"
+                required
+                autocomplete="email"
+              />
+              <button type="submit" class="form-submit">Apuntarme →</button>
+            </div>
+          </form>
+          <p class="form-note">
+            Al apuntarte aceptas nuestra <a href="#privacy">política de privacidad</a>.
+            Tus datos nunca serán compartidos.
+          </p>
+        </div>
+        <div class="form-success" id="form-success">
+          <div class="form-success-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#246062" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12"/>
+            </svg>
+          </div>
+          <h3>¡Apuntado/a! 🎉</h3>
+          <p>Te avisaremos en cuanto abramos el acceso. Mientras tanto, revisa tu bandeja de entrada.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOCIAL PROOF -->
+  <section class="social-proof">
+    <p class="social-proof-text">El mercado de licitaciones públicas en España</p>
+    <div class="stats-row">
+      <div class="stat-item">
+        <span class="stat-num">+200.000</span>
+        <span class="stat-label">licitaciones al año</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">€50B+</span>
+        <span class="stat-label">presupuesto anual</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">80%</span>
+        <span class="stat-label">oportunidades no vistas</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">3h+</span>
+        <span class="stat-label">de búsqueda manual al día</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROBLEM -->
+  <section class="problem-section">
+    <div class="problem-inner">
+      <div class="section-label">El problema</div>
+      <h2 class="section-title">El proceso actual es lento, manual e ineficiente</h2>
+      <p class="section-desc" style="margin: 0 auto;">Las empresas pierden contratos valiosos no por falta de capacidad, sino por falta de visibilidad y tiempo para analizar el mercado.</p>
+      <div class="problem-list">
+        <div class="problem-item">
+          <div class="problem-item-icon">🕐</div>
+          <div class="problem-item-text">Horas revisando portales como PLACSP, BOE o PerfildelContratante cada día</div>
+        </div>
+        <div class="problem-item">
+          <div class="problem-item-icon">📄</div>
+          <div class="problem-item-text">Pliegos de cientos de páginas que hay que leer antes de decidir si presentarse</div>
+        </div>
+        <div class="problem-item">
+          <div class="problem-item-icon">🔔</div>
+          <div class="problem-item-text">Sin alertas inteligentes, te enteras tarde o te pierdes licitaciones relevantes</div>
+        </div>
+        <div class="problem-item">
+          <div class="problem-item-icon">📉</div>
+          <div class="problem-item-text">Tasa de éxito baja porque presentas ofertas sin haber priorizado bien</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="section" style="background: white;">
+    <div class="section-inner">
+      <div class="section-label">Solución</div>
+      <h2 class="section-title">Todo lo que necesitas para ganar más contratos</h2>
+      <p class="section-desc">Licitalytics analiza miles de licitaciones por ti y te entrega solo las que importan, con el contexto que necesitas para decidir en minutos.</p>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            </svg>
+          </div>
+          <div class="feature-title">Monitorización automática</div>
+          <div class="feature-desc">Vigilamos todos los portales públicos 24/7: PLACSP, BOE, PerfildelContratante y plataformas autonómicas. Nunca más te pierdas una oportunidad.</div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/>
+            </svg>
+          </div>
+          <div class="feature-title">Resumen inteligente de pliegos</div>
+          <div class="feature-desc">Nuestra IA extrae y resume los puntos clave de cada pliego: presupuesto, requisitos técnicos, criterios de valoración y fechas límite. Lee menos, decide más.</div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+            </svg>
+          </div>
+          <div class="feature-title">Alertas personalizadas</div>
+          <div class="feature-desc">Configura tu perfil de empresa y recibe alertas solo con las licitaciones que encajan con tu sector, presupuesto y zona geográfica. Cero ruido.</div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/>
+            </svg>
+          </div>
+          <div class="feature-title">Análisis de competencia</div>
+          <div class="feature-desc">Consulta quién ha ganado licitaciones similares en el pasado, con qué precios y qué criterios cumplió. Presenta ofertas mejor fundamentadas.</div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>
+            </svg>
+          </div>
+          <div class="feature-title">Gestión de plazos</div>
+          <div class="feature-desc">Panel centralizado con todas tus licitaciones en seguimiento, fechas de entrega y tareas pendientes. Tu equipo siempre sincronizado.</div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+            </svg>
+          </div>
+          <div class="feature-title">Colaboración en equipo</div>
+          <div class="feature-desc">Invita a tu equipo, asigna licitaciones, comenta y comparte documentos en un espacio de trabajo compartido. Decisiones más rápidas.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="how-section">
+    <div class="how-inner">
+      <div class="section-label">Cómo funciona</div>
+      <h2 class="section-title">Empieza a ganar contratos en 3 pasos</h2>
+      <p class="section-desc" style="color: rgba(255,255,255,0.75);">No necesitas formación técnica. En menos de 10 minutos tienes Licitalytics funcionando y enviándote oportunidades relevantes.</p>
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-number">01</div>
+          <div class="step-title">Define tu perfil</div>
+          <div class="step-desc">Indica tu sector, CNAE, zona geográfica y rango de presupuesto. Licitalytics aprende qué licitaciones te interesan.</div>
+        </div>
+        <div class="step-card">
+          <div class="step-number">02</div>
+          <div class="step-title">Recibe oportunidades</div>
+          <div class="step-desc">Cada día recibes un resumen con las nuevas licitaciones que encajan con tu perfil, con su análisis y puntuación de ajuste.</div>
+        </div>
+        <div class="step-card">
+          <div class="step-number">03</div>
+          <div class="step-title">Decide y actúa</div>
+          <div class="step-desc">Con el resumen del pliego y el análisis de la competencia, decides en minutos si presentarte y con qué estrategia.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA BOTTOM -->
+  <section class="cta-section" id="cta">
+    <div class="cta-inner">
+      <div class="section-label">Acceso anticipado</div>
+      <h2 class="section-title">Sé el primero en saberlo</h2>
+      <p class="section-desc">
+        Estamos en fase de desarrollo. Únete ahora a la lista de espera y consigue acceso anticipado con condiciones especiales de lanzamiento.
+      </p>
+
+      <form id="cta-form" action="https://formsubmit.co/info@laketab.com" method="POST">
+        <input type="hidden" name="_subject" value="Nueva inscripción CTA — Licitalytics" />
+        <input type="hidden" name="_captcha" value="false" />
+        <input type="hidden" name="_template" value="table" />
+        <input type="hidden" name="source" value="licitalytics-cta" />
+        <div class="form-row" style="max-width: 400px; margin: 0 auto;">
+          <input
+            type="email"
+            name="email"
+            class="form-input"
+            placeholder="tu@empresa.com"
+            required
+            autocomplete="email"
+          />
+          <button type="submit" class="form-submit">Apuntarme</button>
+        </div>
+        <p class="form-note" style="margin-top: 14px;">
+          ✓ Sin tarjeta de crédito &nbsp;·&nbsp; ✓ Sin spam &nbsp;·&nbsp; ✓ Cancela cuando quieras
+        </p>
+      </form>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-logo">
+        <div class="footer-logo-dot"></div>
+        Licitalytics
+      </div>
+      <p class="footer-text">
+        Un producto de <a href="https://laketab.com" target="_blank">LakeTab</a> &nbsp;·&nbsp;
+        <a href="mailto:info@laketab.com">info@laketab.com</a> &nbsp;·&nbsp;
+        <a href="#privacy" id="privacy">Política de privacidad</a>
+      </p>
+      <p class="footer-text" style="margin-top: 8px; font-size: 12px;">
+        © 2026 LakeTab. Todos los derechos reservados.
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    // Show success state after form submission (for AJAX fallback)
+    function handleFormSuccess(formId, successId) {
+      const form = document.getElementById(formId);
+      if (!form) return;
+      form.addEventListener('submit', function(e) {
+        // Let the form submit to formsubmit.co normally (full page redirect)
+        // But also handle AJAX for better UX
+        e.preventDefault();
+        const email = form.querySelector('input[type="email"]').value;
+        if (!email) return;
+
+        const btn = form.querySelector('.form-submit');
+        const originalText = btn.textContent;
+        btn.textContent = 'Enviando...';
+        btn.disabled = true;
+
+        const formData = new FormData(form);
+
+        fetch(form.action, {
+          method: 'POST',
+          body: formData,
+          headers: { 'Accept': 'application/json' }
+        })
+        .then(res => {
+          if (formId === 'waitlist-form') {
+            const visible = form.closest('.form-visible');
+            const success = document.getElementById('form-success');
+            if (visible) visible.style.display = 'none';
+            if (success) success.style.display = 'block';
+          } else {
+            btn.textContent = '¡Apuntado! ✓';
+            btn.style.background = '#1a4345';
+          }
+        })
+        .catch(err => {
+          // Fallback: submit normally
+          form.submit();
+        });
+      });
+    }
+
+    handleFormSuccess('waitlist-form', 'form-success');
+    handleFormSuccess('cta-form', null);
+
+    // Smooth scroll for nav CTA
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          e.preventDefault();
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+{
+  "name": "licitalytics-landing",
+  "version": "1.0.0",
+  "description": "Landing page with email waitlist for Licitalytics",
+  "scripts": {
+    "dev": "npx serve . -p 8080",
+    "build": "echo 'Static site — no build step required'",
+    "deploy:gh-pages": "bash deploy-gh-pages.sh",
+    "deploy:vercel": "npx vercel --prod"
+  },
+  "devDependencies": {
+    "serve": "^14.2.0"
+  }
+}
